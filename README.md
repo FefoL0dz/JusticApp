@@ -1,16 +1,40 @@
-# justicApp
+# JusticApp
 
-A new Flutter project.
+A Flutter app for browsing and searching Brazilian **Súmulas Vinculantes** —
+the binding precedents issued by the Supremo Tribunal Federal (STF).
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Browse binding precedents loaded from a bundled JSON asset.
+- Full-text search across precedent number, description, and tags.
+- Offline-first: no network or backend required.
 
-A few resources to get you started if this is your first Flutter project:
+## Requirements
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+- Flutter 3.41.9 or newer
+- Dart 3.11.5 or newer
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Getting started
+
+```bash
+flutter pub get
+flutter test        # run unit and widget tests
+flutter run         # run on a connected device, emulator, or simulator
+```
+
+## Project layout
+
+| Path | Responsibility |
+| --- | --- |
+| `lib/models/` | The `Docket` data model and JSON parsing. |
+| `lib/repositories/` | `DocketRepository` loads dockets from the asset bundle. |
+| `lib/screens/` | The home screen (`SideMenuHomeScreen`). |
+| `lib/widgets/` | UI: docket cards, header/search box, drawer, search delegate. |
+| `assets/sumulas.json` | The precedent dataset. |
+
+## Data
+
+Precedent data lives in `assets/sumulas.json` as a JSON array of objects with
+`sv` (the precedent number), `description`, and `tags`. Replace or extend this
+file to update the catalog. The dataset currently ships with the first ten
+Súmulas Vinculantes and can be expanded.

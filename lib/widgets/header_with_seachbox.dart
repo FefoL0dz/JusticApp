@@ -1,27 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
-import 'package:justic_app/boilerplate_base/widgets/demos/Search_Demo_App.dart';
+import 'package:justic_app/models/docket_model.dart';
+import 'package:justic_app/widgets/docket_search_delegate.dart';
 
 import '../app/constants.dart';
 
 class HeaderWithSearchBox extends StatelessWidget {
   const HeaderWithSearchBox({
-    Key key,
-    @required this.size,
-  }) : super(key: key);
+    super.key,
+    required this.size,
+    required this.dockets,
+  });
 
   final Size size;
+  final List<Docket> dockets;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: kDefaultPadding * 2.5),
-      // It will cover 20% of our total height
+      margin: const EdgeInsets.only(bottom: kDefaultPadding * 2.5),
+      // It will cover 20% of our total height.
       height: size.height * 0.2,
       child: Stack(
-        children: <Widget>[
+        children: [
           Container(
-            padding: EdgeInsets.only(
+            padding: const EdgeInsets.only(
               left: kDefaultPadding,
               right: kDefaultPadding,
               bottom: 36 + kDefaultPadding,
@@ -29,25 +31,21 @@ class HeaderWithSearchBox extends StatelessWidget {
             height: size.height * 0.2 - 27,
             decoration: BoxDecoration(
               gradient: linearGrad,
-              //color: kPrimaryColor,
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                 bottomLeft: Radius.circular(36),
-                //bottomRight: Radius.circular(36),
               ),
             ),
             child: Row(
-              children: <Widget>[
+              children: [
                 Text(
                   'Súmulas Vinculantes!',
-                  style: Theme.of(context)
-                      .textTheme.headline5.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontStyle: FontStyle.italic,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
+                      ),
                 ),
-                Spacer(),
-                //Image.asset("assets/images/logo.png")
+                const Spacer(),
               ],
             ),
           ),
@@ -57,45 +55,40 @@ class HeaderWithSearchBox extends StatelessWidget {
             right: 0,
             child: Container(
               alignment: Alignment.center,
-              margin: EdgeInsets.symmetric(horizontal: kDefaultPadding),
-              padding: EdgeInsets.symmetric(horizontal: kDefaultPadding),
+              margin: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
+              padding: const EdgeInsets.symmetric(horizontal: kDefaultPadding),
               height: 54,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    offset: Offset(0, 10),
+                    offset: const Offset(0, 10),
                     blurRadius: 50,
-                    color: kPrimaryColor.withOpacity(0.23),
+                    color: kPrimaryColor.withValues(alpha: 0.23),
                   ),
                 ],
               ),
               child: Row(
-                children: <Widget>[
+                children: [
                   Expanded(
                     child: TextField(
-                      onChanged: (value) {},
+                      // The field itself is a shortcut into the search page.
+                      readOnly: true,
+                      onTap: () => _openSearch(context),
                       decoration: InputDecoration(
-                        hintText: "Pesquisar...",
+                        hintText: 'Pesquisar...',
                         hintStyle: TextStyle(
-                          color: kPrimaryColor.withOpacity(0.5),
+                          color: kPrimaryColor.withValues(alpha: 0.5),
                         ),
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
-                        // surffix isn't working properly  with SVG
-                        // thats why we use row
-                        // suffixIcon: SvgPicture.asset("assets/icons/search.svg"),
                       ),
                     ),
                   ),
                   IconButton(
-                    icon: Icon(Icons.search_outlined,
-                      color: Colors.red[800],
-                    ),
-                    onPressed: () {
-                      showSearch(context: context, delegate: DataSearch());
-                    },
+                    icon: Icon(Icons.search_outlined, color: Colors.red.shade800),
+                    onPressed: () => _openSearch(context),
                   ),
                 ],
               ),
@@ -103,6 +96,13 @@ class HeaderWithSearchBox extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  void _openSearch(BuildContext context) {
+    showSearch<Docket?>(
+      context: context,
+      delegate: DocketSearchDelegate(dockets),
     );
   }
 }

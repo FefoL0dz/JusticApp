@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
 
-LinearGradient linearGrad = LinearGradient(
-    begin: Alignment.topRight,
-    end: Alignment.bottomLeft,
-    colors: [Colors.red[300], Colors.red[800]]
+// Primary red gradient used across the app (app bar, cards, header).
+final LinearGradient linearGrad = LinearGradient(
+  begin: Alignment.topRight,
+  end: Alignment.bottomLeft,
+  colors: [Colors.red.shade300, Colors.red.shade800],
 );
 
-LinearGradient linearGrad2 = LinearGradient(
-    begin: Alignment.topRight,
-    end: Alignment.bottomLeft,
-    colors: [Colors.blue[200], Colors.blue[800]]
-);
-
-// Colors that we use in our app
-const kPrimaryColor = Colors.red; // Color(0xFF0C9869);
-const kTextColor = Color(0xFF3C4046);
-const kBackgroundColor = Color(0xFFF9F8FD);
+// Colors that we use in our app.
+const MaterialColor kPrimaryColor = Colors.red;
+const Color kTextColor = Color(0xFF3C4046);
+const Color kBackgroundColor = Color(0xFFF9F8FD);
 
 const double kDefaultPadding = 20.0;
