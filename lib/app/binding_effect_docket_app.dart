@@ -1,23 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:justicApp/screens/side_menu_home.dart';
+import 'package:justic_app/screens/side_menu_home.dart';
 
 import 'constants.dart';
 
 class BindingEffectDocketApp extends StatelessWidget {
+  const BindingEffectDocketApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: true, //TODO: Should be removed
+      debugShowCheckedModeBanner: false,
       title: 'Binding Effect Docket App',
       theme: ThemeData(
-        cursorColor: Colors.grey[700],
         scaffoldBackgroundColor: kBackgroundColor,
-        primaryColor: kPrimaryColor,
+        colorScheme: ColorScheme.fromSeed(seedColor: kPrimaryColor),
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: Colors.grey.shade700,
+        ),
         textTheme: Theme.of(context).textTheme.apply(bodyColor: kTextColor),
-        visualDensity: VisualDensity.adaptivePlatformDensity,),
-      home: SideMenuHomeScreen(),
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: const SideMenuHomeScreen(),
     );
   }
 }

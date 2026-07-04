@@ -1,28 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:justicApp/app/docket_list_samples.dart';
+import 'package:justic_app/app/constants.dart';
+import 'package:justic_app/models/docket_model.dart';
+
 import 'docket_row.dart';
-import '../app/constants.dart';
 import 'header_with_seachbox.dart';
 
 class HomePageBody extends StatelessWidget {
+  const HomePageBody({super.key, required this.dockets});
+
+  final List<Docket> dockets;
+
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-    // it enable scrolling on small device
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          HeaderWithSearchBox(size: size),
-          SizedBox(height: kDefaultPadding),
-          DocketRow(docket: dockets_samples[0],),
-          DocketRow(docket: dockets_samples[1],),
-          DocketRow(docket: dockets_samples[2],),
-          DocketRow(docket: dockets_samples[0],),
-          DocketRow(docket: dockets_samples[1],),
-          DocketRow(docket: dockets_samples[2],),
-        ],
-      ),
+    final size = MediaQuery.of(context).size;
+
+    return ListView.builder(
+      itemCount: dockets.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HeaderWithSearchBox(size: size, dockets: dockets),
+              const SizedBox(height: kDefaultPadding),
+            ],
+          );
+        }
+
+        return DocketRow(docket: dockets[index - 1]);
+      },
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:justicApp/models/docket_model.dart';
+import 'package:justic_app/models/docket_model.dart';
 
 final List<Docket> dockets_samples = [
   Docket(

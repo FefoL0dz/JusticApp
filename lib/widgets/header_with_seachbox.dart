@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
-import 'package:justicApp/boilerplate_base/widgets/demos/Search_Demo_App.dart';
+import 'package:justic_app/boilerplate_base/widgets/demos/Search_Demo_App.dart';
 
 import '../app/constants.dart';
 

@@ -1,35 +1,27 @@
 import 'dart:convert';
+
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:justicApp/models/docket_model.dart';
+import 'package:justic_app/models/docket_model.dart';
 
-const resource = 'assets/sumulas.json';
 class DocketRepository {
+  const DocketRepository({this.assetPath = 'assets/sumulas.json'});
 
-  static DocketRepository initialize() {
-    return new DocketRepository()
-      .._populateRepository();
-  }
-
-  List<Docket> _dockets;
-  List<Docket> get entities => _dockets;
-
-  DocketRepository() {
-    _dockets = new List<Docket>();
-  }
+  final String assetPath;
 
   Future<List<Docket>> fetchDockets() async {
-    final body = await rootBundle
-        .loadString(resource);
+    final body = await rootBundle.loadString(assetPath);
     return parseDockets(body);
   }
-  
-  List<Docket> parseDockets(String body) {
-    final parsed = jsonDecode(body).cast<Map<String, dynamic>>();
-    _dockets = parsed.map<Docket>((json) => Docket.fromJson(json)).toList();
-    return _dockets;
-  }
 
-  void _populateRepository() async {
-    _dockets = await fetchDockets();
+  static List<Docket> parseDockets(String body) {
+    final decoded = jsonDecode(body);
+    if (decoded is! List) {
+      throw const FormatException('Expected a JSON array of dockets.');
+    }
+
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map(Docket.fromJson)
+        .toList(growable: false);
   }
 }

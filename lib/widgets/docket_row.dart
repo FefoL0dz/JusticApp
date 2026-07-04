@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:justicApp/app/constants.dart';
-import 'package:justicApp/models/docket_model.dart';
+import 'package:justic_app/app/constants.dart';
+import 'package:justic_app/models/docket_model.dart';
 
 class DocketRow extends StatelessWidget {
 

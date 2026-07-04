@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:justicApp/app/docket_list_samples.dart';
-import 'package:justicApp/models/docket_model.dart';
-import 'package:justicApp/repositories/docket_repository.dart';
-import 'package:justicApp/widgets/home_page_body.dart';
-import 'package:justicApp/widgets/side_menu.dart';
+import 'package:justic_app/app/docket_list_samples.dart';
+import 'package:justic_app/models/docket_model.dart';
+import 'package:justic_app/repositories/docket_repository.dart';
+import 'package:justic_app/widgets/home_page_body.dart';
+import 'package:justic_app/widgets/side_menu.dart';
 
 import '../app/constants.dart';
 
